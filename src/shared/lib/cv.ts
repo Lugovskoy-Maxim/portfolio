@@ -6,7 +6,7 @@ export const CV = {
   personal: {
     fullName: "Луговской Максим",
     position: "Фронтенд-разработчик и веб-дизайнер",
-    location: "Сургут, Россия",
+    location: "Москва, Россия",
     email: "lugovskou.myu@ya.ru",
     telegram: "https://t.me/TomiloDev",
     github: "https://github.com/Lugovskoy-Maxim",
