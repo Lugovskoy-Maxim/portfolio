@@ -18,11 +18,10 @@ import {
 } from "@/shared/lib/constants";
 
 const navLinks = [
-  { href: "/", text: "главная" },
-  { href: "/projects", text: "проекты" },
-  { href: "/about", text: "обо мне" },
-  { href: "/cv", text: "резюме" },
-  { href: "/contacts", text: "контакты" },
+  { href: "/", text: "Главная" },
+  { href: "/projects", text: "Работы" },
+  { href: "/about", text: "Обо мне" },
+  { href: "/cv", text: "Резюме" },
 ];
 
 const socialLinks = [
@@ -41,32 +40,12 @@ export default function Header() {
     <header
       className={clsx(
         "site-header sticky top-0 z-30 w-full border-b border-[var(--border-muted)]",
-        "bg-[var(--background)]/95 backdrop-blur-md",
-        "flex justify-center px-4 md:px-8 py-4"
+        "bg-[var(--background)]/90 backdrop-blur-xl",
+        "flex justify-center px-4 md:px-8 py-3"
       )}
     >
       <div className="flex w-full max-w-5xl items-center justify-between">
-        {/* Left: social links (desktop) */}
-        <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex">
-          <div className="h-16 w-px bg-[var(--border)]" aria-hidden />
-          {socialLinks.map(({ href, iconSrc, iconAlt }) => (
-            <HeaderLink
-              key={href}
-              href={href}
-              variant="secondary"
-              icon
-              iconSrc={iconSrc}
-              iconAlt={iconAlt}
-              iconSize="h-5 w-5"
-              activeClassName="font-bold text-[var(--foreground)]"
-              onClick={closeMenu}
-              className="opacity-80 hover:opacity-100 transition-opacity duration-200"
-            />
-          ))}
-        </div>
-
-        {/* Center: logo + nav */}
-        <div className="flex flex-1 items-center justify-between lg:justify-center gap-8">
+        <div className="flex flex-1 items-center justify-between gap-8">
           <div className="flex select-none items-center gap-2">
             <Image src={logo_default} alt="" className="h-8 w-8" />
             <span className="text-lg font-bold text-[var(--foreground)]">
@@ -82,11 +61,12 @@ export default function Header() {
                 variant="secondary"
                 activeClassName="font-semibold text-[var(--primary)]"
                 text={text}
-                className="px-3 py-2 rounded-lg hover:bg-[var(--surface)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
+                className="px-3 py-2 rounded-lg text-sm hover:bg-[var(--surface)] text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
               />
             ))}
           </nav>
         </div>
+        <HeaderLink href="/contacts" variant="secondary" text="Обсудить проект" className="hidden rounded-lg bg-[var(--primary)] px-3.5 py-2 text-sm font-semibold text-black md:inline-flex" />
 
         {/* Mobile menu button */}
         <button

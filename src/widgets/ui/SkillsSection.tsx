@@ -14,7 +14,7 @@ export default function SkillsSection() {
       className="flex w-full max-w-5xl flex-col gap-6 px-4 py-12 md:px-8"
       aria-labelledby="skills-heading"
     >
-      {!isAboutPage && <HeadingSectionTitle title="навыки" />}
+      <HeadingSectionTitle title={isAboutPage ? "Инструменты в работе" : "Стек и компетенции"} />
       <SkillsList />
     </section>
   );

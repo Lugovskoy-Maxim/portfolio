@@ -3,7 +3,6 @@ import Image from "next/image";
 import {
   HERO_EMAIL,
   HERO_GITHUB,
-  HERO_PROFESSION,
   HERO_TITLE,
   HERO_TELEGRAM,
 } from "@/shared/lib/constants";
@@ -13,13 +12,13 @@ import git_icon from "../../../../public/media/git.svg";
 export default function Footer() {
   return (
     <footer className="mt-auto w-full border-t border-[var(--border-muted)] bg-[var(--background-elevated)]">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 py-8 md:flex-row md:justify-between md:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-10 md:flex-row md:justify-between md:px-8">
         <div className="flex flex-col gap-1 text-center md:text-left">
           <p className="text-lg font-semibold text-[var(--foreground)]">
             {HERO_TITLE}
           </p>
           <p className="text-sm text-[var(--foreground-muted)]">
-            {HERO_PROFESSION[0]} и {HERO_PROFESSION[1]}
+            Дизайн и разработка цифровых продуктов
           </p>
           <a
             href={`mailto:${HERO_EMAIL}`}

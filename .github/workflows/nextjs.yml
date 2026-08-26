@@ -5,6 +5,9 @@ on:
     branches: ['master']
   workflow_dispatch:
 
+env:
+  REPO_NAME: portfolio
+
 permissions:
   contents: read
   pages: write
@@ -19,19 +22,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build with Next.js
-        run: npx --no-install next build
+        run: npm run build
 
       - name: Verify out directory exists
         run: |

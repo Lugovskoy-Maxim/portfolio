@@ -13,11 +13,12 @@ export default function ProjectsSection() {
   const displayedProjects = isProjectsPage ? PROJECTS : PROJECTS.slice(0, 3);
 
   return (
-    <section className="flex w-full max-w-5xl flex-col gap-6 px-4 py-12 md:px-8" aria-labelledby="projects-heading">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        {!isProjectsPage && (
-          <HeadingSectionTitle title="проекты" />
-        )}
+    <section id="projects" className="flex w-full max-w-5xl flex-col gap-6 px-4 py-14 md:px-8" aria-labelledby="projects-heading">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex max-w-2xl flex-col gap-3">
+          <HeadingSectionTitle title={isProjectsPage ? "Работы и продукты" : "Избранные работы"} />
+          <p className="text-sm leading-relaxed text-[var(--foreground-muted)]">Проекты, в которых соединяю понятный пользовательский путь, выразительный интерфейс и техническую реализацию.</p>
+        </div>
         {!isProjectsPage && (
           <Link
             href="/projects"
@@ -27,7 +28,7 @@ export default function ProjectsSection() {
           </Link>
         )}
       </div>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {displayedProjects.map((project, index) => (
           <motion.div
             key={project.id}

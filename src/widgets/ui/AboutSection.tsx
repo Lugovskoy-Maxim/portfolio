@@ -23,8 +23,11 @@ export default function AboutSection() {
       className="flex w-full max-w-5xl flex-col gap-8 px-4 py-12 md:px-8"
       aria-labelledby="about-heading"
     >
-      {!isAboutPage && <HeadingSectionTitle title="обо мне" />}
-      <div className="flex flex-col gap-12 md:flex-row md:items-center md:justify-between">
+      <div className="flex max-w-2xl flex-col gap-3">
+        <HeadingSectionTitle title={isAboutPage ? "Разработка с фокусом на продукт" : "Обо мне"} />
+        {isAboutPage && <p className="text-sm leading-relaxed text-[var(--foreground-muted)]">Соединяю визуальную часть и инженерное мышление, чтобы сайт не просто выглядел современно, а помогал людям выполнять задачу.</p>}
+      </div>
+      <div className="flex flex-col gap-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 md:flex-row md:items-center md:justify-between md:p-10">
         <motion.div
           className="flex flex-1 flex-col gap-4"
           initial={{ opacity: 0, x: -12 }}
@@ -69,7 +72,7 @@ export default function AboutSection() {
               alt="Фото"
               width={250}
               height={150}
-              className="relative z-0 w-auto"
+              className="relative z-0 w-auto rounded-xl grayscale transition duration-500 hover:grayscale-0"
             />
           </div>
         </motion.div>

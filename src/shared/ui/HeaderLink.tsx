@@ -50,7 +50,6 @@ export default function HeaderLink({
       )}
       {...props}
     >
-      {!icon && <span className="text-[var(--primary)]">#</span>}
       {icon && (
         <Image
           src={iconSrc}
