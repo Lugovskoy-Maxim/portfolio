@@ -13,7 +13,18 @@ type ButtonProps = {
 export function Button(props: ButtonProps) {
   const styles = clsx("button", props.variant ?? "primary", props.className);
   if (props.as === "a") {
-    return <Link className={styles} href={props.href} target={props.target} rel={props.target === "_blank" ? "noopener noreferrer" : undefined}>{props.children}</Link>;
+    // Other GitHub Pages sites can share our origin without serving Next.js routes.
+    const Anchor = /^https?:\/\//i.test(props.href) ? "a" : Link;
+    return (
+      <Anchor
+        className={styles}
+        href={props.href}
+        target={props.target}
+        rel={props.target === "_blank" ? "noopener noreferrer" : undefined}
+      >
+        {props.children}
+      </Anchor>
+    );
   }
   return <button className={styles} type={props.type ?? "button"} disabled={props.disabled} onClick={props.onClick}>{props.children}</button>;
 }
