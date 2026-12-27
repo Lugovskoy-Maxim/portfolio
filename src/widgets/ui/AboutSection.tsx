@@ -1,4 +1,4 @@
-import Link from "next/link";
+import CvLink from "@/shared/ui/CvLink";
 import { CV } from "@/shared/lib/cv";
 import Icon from "@/shared/ui/Icon";
 
@@ -7,7 +7,7 @@ export default function AboutSection() {
     <section className="wrap section split" id="experience">
       <div>
         <h2>Опыт работы</h2>
-        <Link className="text-link" href="/cv">Полное резюме <Icon name="right" size={18} /></Link>
+        <CvLink className="text-link">Полное резюме <Icon name="right" size={18} /></CvLink>
       </div>
       <ol className="jobs">
         {CV.experience.map(job => (

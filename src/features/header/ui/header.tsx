@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import CvLink from "@/shared/ui/CvLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { HERO_GITHUB, HERO_TELEGRAM } from "@/shared/lib/constants";
@@ -45,7 +46,7 @@ export default function Header() {
           {links.map(({href, text}) => (
             <Link key={href} href={href} onClick={close} aria-current={path === href ? "page" : undefined}>{text}</Link>
           ))}
-          <Link className="mobile-only" href="/cv" onClick={close}>Резюме</Link>
+          <CvLink className="mobile-only" onClick={close}>Резюме</CvLink>
           <Link className="mobile-only" href="/contacts" onClick={close}>Контакты</Link>
         </nav>
         <div className="header-actions">
