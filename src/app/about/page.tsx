@@ -1,5 +1,5 @@
 import { AboutPage } from "@/appPage";
 
-export default function About() {
-  return <AboutPage />;
-}
+export const metadata = { title: "Обо мне и опыте работы" };
+
+export default AboutPage;

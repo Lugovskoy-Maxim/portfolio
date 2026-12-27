@@ -1,129 +1,75 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CV } from "@/shared/lib/cv";
-import { Button } from "@/shared/ui/Button";
+import { HERO_EMAIL, HERO_GITHUB, HERO_TELEGRAM } from "@/shared/lib/constants";
+import { PROJECTS, repoUrl } from "@/shared/lib/projects";
 import { PrintButton } from "@/features/cv/ui/PrintButton";
+import Icon from "@/shared/ui/Icon";
+import "./cv.css";
 
-export const metadata: Metadata = {
-  title: "Резюме | Луговской Максим — Фронтенд-разработчик",
-  description: "Резюме Луговского Максима: фронтенд-разработчик, веб-дизайнер. Опыт, навыки, образование.",
+export const metadata = {
+  title: "Резюме",
+  description: "Опыт Максима Луговского в управлении ИТ, системном администрировании, fullstack-разработке и ИИ. Москва.",
 };
 
-function CvSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="cv-section">
-      <h2 className="cv-heading">{title}</h2>
-      {children}
-    </section>
-  );
-}
+const highlights: Record<string, string> = {
+  tomilo: "На платформе для чтения манги и манхвы связал историю чтения с API прогресса. Читатель возвращается к последней позиции или открывает следующую главу в том же переводе. Настроил повторную загрузку зависших страниц и использование изображений из кеша браузера.",
+  translator: "Автоматизировал перевод корейской манхвы и китайской маньхуа на русский. Программа принимает PDF, ZIP и изображения, распознаёт текст и переводит реплики через Grok API или резервный Google Translate. Добавил ручную правку, вставку текста на страницу и экспорт в ZIP.",
+  slog: "Разработал утилиту для Windows и macOS, которая исправляет раскладку и опечатки с учётом предыдущего слова. Словари и языковая модель работают локально.",
+  alice: "Подключил Gemini API к Яндекс Диалогам и сделал панель для настройки модели и проверки ответов голосового помощника.",
+};
 
 export default function CvPage() {
-  const { personal, summary, skills, experience, education, languages, softSkills } = CV;
-
   return (
-    <article className="cv-page">
+    <article className="cv">
       <div className="cv-actions">
-        <Button variant="primary" as="a" href="/">
-          На главную
-        </Button>
-        <PrintButton />
+        <Link href="/" className="text-link"><Icon name="left" size={17} /> На главную</Link>
+        <div className="cv-tools">
+          <PrintButton />
+          <a className="button primary" href={`${process.env.NEXT_PUBLIC_BASE_PATH}/Maxim-Lugovskoy.pdf`} download="Maxim-Lugovskoy.pdf">
+            Скачать PDF <Icon name="down" size={17} />
+          </a>
+        </div>
       </div>
-
-      <header className="cv-header">
-        <h1 className="cv-title">{personal.fullName}</h1>
-        <p className="cv-subtitle">{personal.position}</p>
-        <p className="cv-location">{personal.location}</p>
-        <ul className="cv-contacts" aria-label="Контакты">
-          <li>
-            <a href={`mailto:${personal.email}`}>{personal.email}</a>
-          </li>
-          <li>
-            <a href={personal.telegram} target="_blank" rel="noopener noreferrer">
-              Telegram: @TomiloDev
-            </a>
-          </li>
-          <li>
-            <a href={personal.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-        </ul>
+      <header>
+        <h1>{CV.name}</h1>
+        <strong>{CV.city} · {CV.salary}</strong>
+        <p>{CV.roles}</p>
+        <div className="cv-contacts">
+          <a href={`mailto:${HERO_EMAIL}`}>{HERO_EMAIL}</a>
+          <a href={HERO_TELEGRAM}>Telegram @TomiloDev</a>
+          <a href={HERO_GITHUB}>github.com/Lugovskoy-Maxim</a>
+        </div>
       </header>
-
-      <CvSection title="О себе">
-        <p className="cv-text">{summary}</p>
-      </CvSection>
-
-      <CvSection title="Навыки">
-        <ul className="cv-skills-grid">
-          <li><strong>Языки:</strong> {skills.languages.join(", ")}</li>
-          <li><strong>Фреймворки:</strong> {skills.frameworks.join(", ")}</li>
-          <li><strong>Стилизация:</strong> {skills.styling.join(", ")}</li>
-          <li><strong>Состояние и данные:</strong> {skills.stateAndData.join(", ")}</li>
-          <li><strong>БД:</strong> {skills.databases.join(", ")}</li>
-          <li><strong>Инструменты:</strong> {skills.tools.join(", ")}</li>
-          <li><strong>Нейросети и AI:</strong> {skills.ai.join(", ")}</li>
-          <li><strong>Прочее:</strong> {skills.other.join(", ")}</li>
-        </ul>
-      </CvSection>
-
-      <CvSection title="Опыт">
-        <ul className="cv-list">
-          {experience.map((item, i) => (
-            <li key={i} className="cv-item">
-              <span className="cv-period">{item.period}</span>
-              <div>
-                <strong>{item.role}</strong>
-                {item.company && <span className="cv-company"> · {item.company}</span>}
-                <p className="cv-desc">{item.description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </CvSection>
-
-      <CvSection title="Образование">
-        <ul className="cv-list">
-          {education.map((item, i) => (
-            <li key={i} className="cv-item">
-              <span className="cv-period">{item.year}</span>
-              <div>
-                <strong>{item.name}</strong>
-                <span className="cv-company"> · {item.place}</span>
-                {item.details && <p className="cv-desc">{item.details}</p>}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </CvSection>
-
-      <CvSection title="Языки">
-        <ul className="cv-langs">
-          {languages.map((lang, i) => (
-            <li key={i}>{lang.name} — {lang.level}</li>
-          ))}
-        </ul>
-      </CvSection>
-
-      <CvSection title="Личные качества">
-        <ul className="cv-soft">
-          {softSkills.map((s, i) => (
-            <li key={i}>{s}</li>
-          ))}
-        </ul>
-      </CvSection>
-
-      <p className="cv-footer-note">
-        Актуальное портфолио и проекты:{" "}
-        <Link href="/">Tomilo-Dev.ru</Link>
-      </p>
+      <section>
+        <h2>Опыт работы</h2>
+        {CV.experience.map(job => (
+          <div className="cv-entry" key={job.company}>
+            <h3>{job.company} · {job.role}{job.period && <small>{job.period}</small>}</h3>
+            <p>{job.description}</p>
+          </div>
+        ))}
+      </section>
+      <section>
+        <h2>Собственные проекты</h2>
+        {PROJECTS.filter(project => highlights[project.id]).map(project => {
+          const link = project.repo ? repoUrl(project.repo) : project.demo?.url;
+          return (
+            <div className="cv-entry" key={project.id}>
+              <h3>{link ? <a href={link}>{project.title}</a> : project.title}</h3>
+              <p>{highlights[project.id]}</p>
+              <small>{project.tech.join(", ")}</small>
+            </div>
+          );
+        })}
+      </section>
+      <section>
+        <h2>Образование и курсы</h2>
+        {CV.education.map(item => (
+          <p className="cv-school" key={item.place}>
+            <strong>{item.year && `${item.year} · `}{item.place}</strong> — {item.program}
+          </p>
+        ))}
+      </section>
     </article>
   );
 }

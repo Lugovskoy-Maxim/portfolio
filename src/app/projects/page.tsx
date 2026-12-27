@@ -1,5 +1,5 @@
 import { ProjectsPage } from "@/appPage";
 
-export default function Projects() {
-  return <ProjectsPage />;
-}
+export const metadata = { title: "Проекты" };
+
+export default ProjectsPage;

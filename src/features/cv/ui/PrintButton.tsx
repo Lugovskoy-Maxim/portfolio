@@ -1,14 +1,8 @@
 "use client";
 
+import { Button } from "@/shared/ui/Button";
+import Icon from "@/shared/ui/Icon";
+
 export function PrintButton() {
-  return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="print-btn"
-      aria-label="Печать или сохранение в PDF"
-    >
-      Печать / PDF
-    </button>
-  );
+  return <Button variant="secondary" onClick={() => window.print()}><Icon name="document" size={17} /> Печать</Button>;
 }

@@ -1,30 +1,6 @@
 export const skillsData = [
-  {
-    title: "Languages",
-    items: ["TypeScript", "JavaScript", "HTML5", "CSS3"],
-  },
-  {
-    title: "Frameworks & Runtime",
-    items: ["React", "Next.js", "Node.js", "Express.js", "Nest.js"],
-  },
-  {
-    title: "Styling & Layout",
-    items: ["CSS3", "SCSS", "Sass", "Tailwind CSS", "BEM", "Pixel Perfect"],
-  },
-  {
-    title: "State & API",
-    items: ["Redux Toolkit", "REST API", "JWT"],
-  },
-  {
-    title: "Databases",
-    items: ["MongoDB"],
-  },
-  {
-    title: "Tools",
-    items: ["Git", "VS Code", "Linux", "Postman", "Webpack", "Nginx", "PM2", "Winston"],
-  },
-  {
-    title: "Other",
-    items: ["React Router", "Figma"],
-  },
+  { title: "Управление ИТ", items: ["Организация поддержки", "Закупки оборудования и ПО", "Управление командой", "TAT и KPI"] },
+  { title: "Инфраструктура", items: ["Локальные сети", "Корпоративные сервисы", "Linux", "Docker Compose", "Nginx"] },
+  { title: "Fullstack", items: ["TypeScript", "React", "Next.js", "Redux Toolkit", "Node.js", "NestJS", "MongoDB", "REST API"] },
+  { title: "ИИ и обработка текста", items: ["Python", "EasyOCR", "Grok API", "Gemini API", "Gradio", "Локальные языковые модели"] },
 ];

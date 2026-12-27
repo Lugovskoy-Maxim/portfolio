@@ -1,19 +1,14 @@
-import {
-  AboutSection,
-  ContactSection,
-  HeroSection,
-  ProjectsSection,
-  SkillsSection,
-} from "@/widgets";
+import { AboutSection, ContactSection, HeroSection, ProjectsSection } from "@/widgets";
+import AiSection from "@/widgets/ui/AiSection";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center gap-4 w-full">
+    <>
       <HeroSection />
       <ProjectsSection />
-      <SkillsSection />
       <AboutSection />
+      <AiSection />
       <ContactSection />
-    </main>
+    </>
   );
 }

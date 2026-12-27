@@ -1,0 +1,46 @@
+.cv {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 44px var(--pad) 80px;
+  box-sizing: content-box;
+  overflow-wrap: anywhere;
+}
+.cv-actions, .cv-contacts, .cv-entry h3 { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.cv-actions { margin-bottom: 42px; }
+.cv-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 480px) {
+  .cv-tools .button { padding-inline: 14px; font-size: .9rem; }
+}
+.cv h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 12px; }
+.cv header p { margin-block: 14px; }
+.cv-contacts { justify-content: start; }
+.cv-contacts a, .cv h2, .cv-entry a { color: var(--primary); }
+.cv a:hover { text-decoration: underline; }
+.cv h2 { border-top: 1px solid var(--border); margin: 32px 0 18px; padding-top: 22px; font-size: 1.62rem; }
+.cv h3 { margin-bottom: 6px; font-size: 1.17rem; letter-spacing: -.02em; }
+.cv small { font-size: .915rem; color: var(--foreground-muted); font-weight: 570; }
+.cv-entry + .cv-entry { margin-top: 24px; }
+.cv-entry > small { display: block; margin-top: 5px; }
+.cv-school + .cv-school { margin-top: 8px; }
+.cv-school strong { color: var(--foreground); }
+
+@page { size: A4; margin: 12mm 15mm; }
+@media print {
+  :root { color-scheme: light; --foreground: #15191b; --foreground-muted: #343c44; --primary: #185849; --border: #b1bdbb; --background: white; }
+  body, main { min-height: 0; display: block; }
+  .site-header, .footer, .skip, .cv-actions { display: none; }
+  .cv { margin: 0; padding: 0; max-width: none; font-size: 10pt; line-height: 1.36; }
+  .cv h1 { font-size: 25pt; margin-bottom: 4pt; letter-spacing: -.035em; }
+  .cv header strong { font-size: 11pt; }
+  .cv p { line-height: 1.38; text-wrap: wrap; }
+  .cv header p { margin-block: 4pt; }
+  .cv-contacts { gap: 12pt; font-size: 9.5pt; }
+  .cv h2 { margin: 10pt 0 6pt; padding-top: 7pt; font-size: 14pt; break-after: avoid; }
+  .cv-entry, .cv-school { break-inside: avoid; }
+  .cv h3 { font-size: 10.6pt; margin-bottom: 2pt; gap: 4pt; }
+  .cv small { font-size: 9pt; }
+  .cv-entry > small { margin-top: 1.5pt; }
+  .cv-entry + .cv-entry { margin-top: 7pt; }
+  .cv-school + .cv-school { margin-top: 3pt; }
+  .cv a { text-decoration: underline; text-underline-offset: 1.5pt; }
+}

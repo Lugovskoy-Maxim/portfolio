@@ -1,13 +1,29 @@
-import { AboutSection, SkillsSection } from "@/widgets";
+import { AboutSection, SkillsSection, ContactSection } from "@/widgets";
+import AiSection from "@/widgets/ui/AiSection";
+import { CV } from "@/shared/lib/cv";
 
-
-export default function ContactsPage () {
+export default function AboutPage() {
   return (
-        <div className="flex items-start w-full flex-col justify-items-center h-full font-[family-name:var(--font-geist-sans)] relative space-y-4" >
-          <main className="flex flex-col justify-center space-y-10 w-full mt-0 ml-auto mr-auto items-center">
-          <AboutSection />
-          <SkillsSection/>
-          </main>
+    <>
+      <section className="wrap section split intro">
+        <h1>Обо мне</h1>
+        <div>
+          <p className="lead">Я {CV.name}. Живу в Москве, руковожу ИТ-отделом в МСТИЛЬ и разрабатываю собственные приложения.</p>
+          <p>В ДНС я отвечал за работу сервисного центра, в ТрансСтрое — за сеть и поддержку сотрудников. Сейчас совмещаю управление ИТ с разработкой. Например, для МСТИЛЬ я сделал кабинет, через который арендаторы заказывают пропуска и обращаются в сервисную службу.</p>
         </div>
-  )
+      </section>
+      <AboutSection />
+      <AiSection />
+      <SkillsSection />
+      <section className="wrap section split">
+        <h2>Образование и курсы</h2>
+        <dl className="skills">
+          {CV.education.map(item => (
+            <div key={item.place}><dt>{item.place}{item.year && ` · ${item.year}`}</dt><dd>{item.program}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <ContactSection />
+    </>
+  );
 }

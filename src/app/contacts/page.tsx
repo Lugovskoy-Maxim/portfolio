@@ -1,6 +1,5 @@
 import { ContactsPage } from "@/appPage";
 
+export const metadata = { title: "Контакты" };
 
-export default function Contacts() {
-  return <ContactsPage />;
-}
+export default ContactsPage;

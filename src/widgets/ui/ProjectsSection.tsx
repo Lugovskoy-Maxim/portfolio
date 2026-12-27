@@ -1,46 +1,42 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { PROJECTS } from "@/shared/lib/projects";
+import { PROJECTS, categories, moreProjects, repoUrl, type Category } from "@/shared/lib/projects";
 import { ProjectCard } from "@/features/projects";
-import { HeadingSectionTitle } from "@/shared";
+import Icon from "@/shared/ui/Icon";
 
-export default function ProjectsSection() {
-  const pathname = usePathname();
-  const isProjectsPage = pathname?.startsWith("/projects") ?? false;
-  const displayedProjects = isProjectsPage ? PROJECTS : PROJECTS.slice(0, 3);
-
+export default function ProjectsSection({ full = false }: { full?: boolean }) {
+  const [filter, setFilter] = useState<Category | "Все">("Все");
+  const projects = PROJECTS.filter(item => filter === "Все" || item.categories.includes(filter));
+  const Heading = full ? "h1" : "h2";
   return (
-    <section id="projects" className="flex w-full max-w-5xl flex-col gap-6 px-4 py-14 md:px-8" aria-labelledby="projects-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <HeadingSectionTitle title={isProjectsPage ? "Работы и продукты" : "Избранные работы"} />
-          <p className="text-sm leading-relaxed text-[var(--foreground-muted)]">Проекты, в которых соединяю понятный пользовательский путь, выразительный интерфейс и техническую реализацию.</p>
+    <section className="wrap section projects" id="projects" aria-labelledby="projects-heading">
+      <div className="section-head">
+        <Heading id="projects-heading">{full ? "Все проекты" : "Избранные проекты"}</Heading>
+        <div className="filters" role="group" aria-label="Направление разработки">
+          {(["Все", ...categories] as const).map(item => (
+            <button type="button" aria-pressed={filter === item} key={item} onClick={() => setFilter(item)}>{item}</button>
+          ))}
         </div>
-        {!isProjectsPage && (
-          <Link
-            href="/projects"
-            className="text-sm font-medium text-[var(--primary)] hover:text-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 rounded px-2 py-1 transition-colors"
-          >
-            Посмотреть все →
-          </Link>
-        )}
       </div>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {displayedProjects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20px" }}
-            transition={{ duration: 0.35, delay: index * 0.05 }}
-          >
-            <ProjectCard project={project} />
-          </motion.div>
-        ))}
+      <span className="sr-only" role="status">Проектов в подборке — {projects.length}</span>
+      <div className="project-grid">
+        {projects.map(project => <ProjectCard key={project.id} project={project} />)}
       </div>
+      {full ? (
+        <section className="other-projects" id="github">
+          <h2>Ещё на GitHub</h2>
+          {moreProjects.map(item => (
+            <a key={item.repo} className="repo-row" href={repoUrl(item.repo)} target="_blank" rel="noopener noreferrer">
+              <strong>{item.name}</strong><span>{item.description}</span>
+              <small>{item.stack}</small><Icon name="diagonal" size={18} />
+            </a>
+          ))}
+        </section>
+      ) : (
+        <Link className="text-link more" href="/projects#github">Ещё проекты на GitHub <Icon name="right" size={18} /></Link>
+      )}
     </section>
   );
 }
